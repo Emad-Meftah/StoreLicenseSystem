@@ -133,6 +133,8 @@ builder.Services
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+// Verify license signing key at application startup.
+_ = app.Services.GetRequiredService<ILicenseTokenService>();
 
 // Swagger
 if (app.Environment.IsDevelopment())
